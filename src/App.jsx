@@ -121,7 +121,7 @@ function WorkspaceApp() {
     </aside>
     {mobileNav && <div className="mobile-scrim" onClick={()=>setMobileNav(false)}/>}
     <main className="main-area">
-      <header className="topbar"><button className="mobile-menu" onClick={()=>setMobileNav(true)}><Menu size={20}/></button><div className="breadcrumbs"><span>Workspace</span><ChevronRight size={14}/><strong>{page==='review'?'Review details':page==='history'?'Review history':page==='profile'?'Settings':'Overview'}</strong></div><div className="top-actions"><span className="api-indicator"><i/> API connected locally</span><button className="top-avatar" onClick={()=>setShowProfile(true)}>{initials(profile?.name)}</button></div></header>
+      <header className="topbar"><button className="mobile-menu" onClick={()=>setMobileNav(true)}><Menu size={20}/></button><div className="breadcrumbs"><span>Workspace</span><ChevronRight size={14}/><strong>{page==='review'?'Review details':page==='history'?'Review history':page==='profile'?'Settings':'Overview'}</strong></div><div className="top-actions"><button className="top-avatar" onClick={()=>setShowProfile(true)}>{initials(profile?.name)}</button></div></header>
       <div className="page-content">
         {error && <div className="global-error"><Warning size={17}/><span>{error}</span><button onClick={()=>setError('')}><X size={16}/></button></div>}
         {page==='overview' && <Overview history={dashboardHistory} profile={profile} loading={loading} onSubmit={()=>setShowSubmit(true)} onOpen={openReview} onHistory={()=>{setPage('history');refreshHistory(historyPage)}} />}
